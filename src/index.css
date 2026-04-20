@@ -1,0 +1,199 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* Design tokens */
+:root {
+  --canvas-bg: #f8fafc;
+  --panel-bg: #ffffff;
+  --border-color: #e2e8f0;
+  --primary: #6366f1;
+  --primary-hover: #4f46e5;
+  --text-primary: #0f172a;
+  --text-muted: #64748b;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: var(--text-primary);
+}
+
+/* Custom scrollbars - light theme */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Dark scrollbar for simulation panel */
+.dark-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+.dark-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.dark-scrollbar::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 4px;
+}
+.dark-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+/* React Flow overrides */
+.react-flow__edge-textbg {
+  fill-opacity: 0.9;
+}
+
+/* Node card base styling */
+.workflow-node-card {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-color);
+  transition: box-shadow 0.15s ease, transform 0.1s ease;
+}
+.workflow-node-card:hover {
+  box-shadow: var(--shadow-lg);
+}
+.workflow-node-card.selected {
+  box-shadow: 0 0 0 2px var(--primary), var(--shadow-lg);
+}
+
+/* Canvas dot grid */
+.canvas-dot-grid {
+  background-image: radial-gradient(circle, #cbd5e1 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-color: #f8fafc;
+}
+
+/* Sidebar form input styling */
+.config-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #0f172a;
+  background: #ffffff;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  outline: none;
+}
+.config-input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgb(99 102 241 / 0.12);
+}
+.config-input::placeholder {
+  color: #94a3b8;
+}
+
+.config-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 5px;
+  letter-spacing: 0.01em;
+}
+
+/* React Flow handle styling override */
+.react-flow__handle {
+  width: 10px !important;
+  height: 10px !important;
+  border: 2px solid white !important;
+  box-shadow: 0 0 0 1px #cbd5e1 !important;
+}
+
+/* MiniMap overrides */
+.react-flow__minimap {
+  border-radius: 10px !important;
+  overflow: hidden !important;
+}
+
+/* Controls overrides */
+.react-flow__controls {
+  border-radius: 10px !important;
+  overflow: hidden !important;
+  box-shadow: var(--shadow-md) !important;
+}
+.react-flow__controls-button {
+  background: #ffffff !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+.react-flow__controls-button:hover {
+  background: #f8fafc !important;
+}
+.react-flow__controls-button svg {
+  fill: #475569 !important;
+}
+
+/* Pill button for node palette */
+.node-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: grab;
+  user-select: none;
+  border: 1.5px solid transparent;
+  transition: all 0.15s ease;
+}
+.node-pill-btn:active {
+  cursor: grabbing;
+  transform: scale(0.97);
+}
+
+/* Animated pulse for simulation running */
+@keyframes pulse-indigo {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+.simulate-pulse {
+  animation: pulse-indigo 1.5s ease-in-out infinite;
+}
+
+/* Workflow name editable */
+.workflow-title-input {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f172a;
+  text-align: center;
+  cursor: pointer;
+  padding: 2px 8px;
+  border-radius: 6px;
+  transition: background 0.15s ease;
+  min-width: 120px;
+}
+.workflow-title-input:hover {
+  background: #f1f5f9;
+}
+.workflow-title-input:focus {
+  background: #f1f5f9;
+  cursor: text;
+}
